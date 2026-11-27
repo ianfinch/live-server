@@ -1,7 +1,6 @@
 // Where are our icons?
 const fs = require("fs");
 const path = require("node:path");
-const iconsDir = __dirname.replace(path.sep + "middleware", path.sep + "icons");
 
 // Binary file types
 const binaryFiles = [
@@ -12,7 +11,7 @@ const binaryFiles = [
 ];
 
 // Work out which icon to use for a file
-const getIcon = file => {
+const getIcon = (file, config) => {
 
     // Somewhere to keep the icon name
     let icon = "blank";
@@ -32,6 +31,7 @@ const getIcon = file => {
     else if (extn) { icon = extn; }
 
     // Check the icon exists
+    iconsDir = config.host.share + path.sep + "icons";
     icon = icon + ".svg";
     if (!fs.existsSync(iconsDir + path.sep + icon)) {
         icon = "blank.svg";
@@ -50,7 +50,7 @@ const getFilesInDirectory = (dirpath, config) => {
                 .reduce((result, file) => {
 
                     const label = file.name;
-                    const icon = getIcon(file);
+                    const icon = getIcon(file, config);
                     const link = (file.parentPath + path.sep + file.name)
                                     .replace(doubleSlash, path.sep)
                                     .replace(config.host.root, "")
