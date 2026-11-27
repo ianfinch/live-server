@@ -3,4 +3,6 @@ SHELL := bash
 
 .PHONY: all
 all: 
-	cat $(CURDIR)/config/live-server.json | sed "s|__BASE__|$(CURDIR)|" > $(HOME)/.live-server.json
+	mkdir -p $(HOME)/.local
+	mkdir -p $(HOME)/.local/bin
+	ln -s $(CURDIR)/bin/md-server $(HOME)/.local/bin/md-server

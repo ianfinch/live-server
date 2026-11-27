@@ -1,0 +1,7 @@
+#!/bin/sh
+
+# Get the root directory for this utility (two levels up from the command itself)
+root=$( dirname $( dirname $( readlink -f $0 )))
+
+# Start the server
+node ${root}/server/index.js

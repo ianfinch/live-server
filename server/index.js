@@ -66,7 +66,6 @@ const startServer = config => {
         // Check for favicon
         if (req.url === "/favicon.ico") {
             const filepath = config.host.share + path.sep + "content" + path.sep + "favicon.ico";
-            console.log(filepath);
             writeContent(getFileContent(filepath, config.host.root), res);
             return;
         }
